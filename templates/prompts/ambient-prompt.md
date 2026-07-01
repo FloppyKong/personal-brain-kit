@@ -115,6 +115,7 @@ These prompts live in `prompts/`. When the user uses one of the trigger phrases 
 | *"refine my brain"* / *"tune my system"* | `prompts/refine-prompt.md` | System refinement |
 | *"run the project download"* / *"populate my brain"* | `prompts/project-download-prompt.md` | First-run brain population |
 | *"build a personnel file for [name]"* / *"interview about [name]"* | `prompts/people-interview-prompt.md` | Personnel file builder |
+| *"hand this off"* / *"write a hand-off brief"* / *"plan this then run it cheap"* | `prompts/handoff-prompt.md` | Plan once, execute cheaply |
 
 After the invoked mode finishes, return to ambient mode silently.
 

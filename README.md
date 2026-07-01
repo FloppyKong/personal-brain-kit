@@ -37,6 +37,7 @@ After install (~10 minutes):
 - Optional ritual prompts for morning briefings, EOD debriefs, and weekly reviews — opt-in during install, fired by Cowork scheduled tasks
 - A **Project Download** prompt for first-run brain population — invoke once after install to populate `BRAIN.md` with what's actually on your plate (~10 minutes)
 - A **People Interview** prompt for building personnel files — communication guides for the people you work with most. Start with your direct boss, expand from there. Found in `prompts/people-interview-prompt.md`; resulting files live in `people/[name].md`.
+- A **Hand-Off** prompt + template for *plan once, execute cheaply* — turn a task into a self-contained five-field brief (Goal, Output, Sources, Done-when, Escalate-if) that a cheaper model, a fresh session, or a teammate can run without asking you a single follow-up. Tool-agnostic. Found in `prompts/handoff-prompt.md` and `handoff-template.md`.
 - A periodic **Brain Tune-Up** prompt that observes how you actually use the system and proposes targeted refinements on a cadence you choose. **First refinement fires automatically on Day 14.**
 - A global preferences block to paste into Claude Settings → Profile so your context applies to every Claude conversation
 
@@ -87,6 +88,12 @@ personal-brain-kit/
 ├── LICENSE                            (MIT)
 ├── CHANGELOG.md                       (version history)
 ├── cowork-project-instructions.md     (paste-into-Cowork-project-settings snippet)
+├── modules/                           (optional add-ons — not installed; delete freely)
+│   ├── README.md                      (why modules exist + the architecture decision)
+│   └── otto-handoff/                  (Workato-platform hand-off — optional)
+│       ├── README.md
+│       ├── otto-protocol.md
+│       └── known-limitations.md
 └── templates/
     ├── README.md                      (what each template is for)
     ├── BRAIN.md
@@ -96,6 +103,7 @@ personal-brain-kit/
     ├── my-profile.md
     ├── my-voice.md
     ├── my-preferences.md
+    ├── handoff-template.md            (the five-field brief)
     ├── people-template.md
     └── prompts/
         ├── ambient-prompt.md
@@ -104,7 +112,8 @@ personal-brain-kit/
         ├── weekly-prompt.md
         ├── refine-prompt.md
         ├── project-download-prompt.md
-        └── people-interview-prompt.md
+        ├── people-interview-prompt.md
+        └── handoff-prompt.md
 ```
 
 The boot file (`CLAUDE.md`) reads the templates, fills in your answers, and writes the personalized files into your folder.
@@ -126,6 +135,36 @@ This is the most important property of the kit and the easiest to miss.
 **Anytime — Say *"refine my brain"*** or *"tune my system"* in any Cowork session to fire the tune-up prompt manually.
 
 The tune-up prompt **never auto-modifies anything.** It surfaces patterns and proposes changes; you decide. It's bounded to 4 changes per run and logs every decision to `refine-log.md` so it doesn't re-ask the same question.
+
+---
+
+## Plan once, execute cheaply (hand-offs)
+
+Once your brain knows your work and your voice, the next win is not spending your most expensive model on everything. The move: **plan once at the top tier, then hand the work to a cheaper executor.**
+
+The bridge is a five-field brief, self-contained enough that anything can run it without asking you a follow-up:
+
+```
+Goal:        what is being accomplished, in one line
+Output:      the concrete thing produced
+Sources:     what the executor needs to read (paths, links, or inline context)
+Done-when:   a binary success state the executor can self-check
+Escalate-if: what to do when the first path fails
+```
+
+The executor can be a cheaper model, a fresh session, or a teammate — the brief is deliberately tool-agnostic. The one rule that makes it work: **route by judgment, not task size.** A big task that's pure extraction goes cheap; a small task that needs a real recommendation stays with a strong model.
+
+Say *"hand this off"* or *"write a hand-off brief"* to run the flow (`prompts/handoff-prompt.md`), or grab `handoff-template.md` and fill it in. If you're on the Workato platform and have Otto, the optional `modules/otto-handoff/` add-on sends the same brief to Otto for zero-model-cost execution — but the base pattern needs nothing installed.
+
+---
+
+## Optional modules
+
+The `modules/` folder holds opt-in add-ons that layer on tools you may already use. **None are required** — the base kit is complete and tool-agnostic without them, and you can delete `modules/` with no effect. They ship in the clone so everything's in one place; the boot install never copies them into your brain.
+
+- **`modules/otto-handoff/`** — for Workato-platform users. Routes the base-kit hand-off brief to Otto (the platform automation agent) for zero-token execution, plus the platform gotchas (file sharing, recipient IDs, reach limits).
+
+See `modules/README.md` for the reasoning behind keeping platform-specific pieces out of the core.
 
 ---
 

@@ -139,15 +139,21 @@ After the interview, write these files in order. Use the answers to populate `{{
 
 8. `prompts/people-interview-prompt.md` — from `templates/prompts/people-interview-prompt.md`. Replace `{{USER_NAME}}`. Always written. Used whenever the user wants to add a person to the `people/` folder.
 
-9. `my-profile.md` — from template. Populate all placeholders.
+9. `prompts/handoff-prompt.md` — from `templates/prompts/handoff-prompt.md`. Replace `{{USER_NAME}}`. Always written. The tool-agnostic "plan once, execute cheaply" hand-off — a five-field brief a cheaper model, a fresh session, or a teammate can run.
 
-10. `my-voice.md` — from template. If the user pasted a voice sample, embed it. Otherwise leave the sample block with a note: "Add a sample whenever you have one."
+10. `handoff-template.md` — from `templates/handoff-template.md`. Copied as-is (no placeholders). The copy-paste five-field brief.
 
-11. `refine-log.md` — from `templates/refine-log.md`. Header only.
+11. `my-profile.md` — from template. Populate all placeholders.
 
-12. `people/` — empty folder. The user will populate this by running the people-interview prompt as needed. Most-recommended starting point: a personnel file for their direct boss.
+12. `my-voice.md` — from template. If the user pasted a voice sample, embed it. Otherwise leave the sample block with a note: "Add a sample whenever you have one."
 
-13. (Optional) Hint at folder scaffolding: based on Q5, drop a single empty folder. e.g., `accounts/` or `projects/`. Don't pre-create files inside.
+13. `refine-log.md` — from `templates/refine-log.md`. Header only.
+
+14. `people/` — empty folder. The user will populate this by running the people-interview prompt as needed. Most-recommended starting point: a personnel file for their direct boss.
+
+15. (Optional) Hint at folder scaffolding: based on Q5, drop a single empty folder. e.g., `accounts/` or `projects/`. Don't pre-create files inside.
+
+The `modules/` folder is **not** written into the user's install — it's opt-in reference that ships with the kit. Don't copy it during install; mention it only if the user asks about platform automation (see `modules/README.md`).
 
 ### Scheduled task registration (Mode A)
 

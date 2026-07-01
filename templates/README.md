@@ -42,6 +42,13 @@
 | `prompts/refine-prompt.md` | `prompts/refine-prompt.md` | Day 14 + recurring cadence. Manual: "refine my brain" / "tune my system". |
 | `prompts/project-download-prompt.md` | `prompts/project-download-prompt.md` | Once after install ("run the project download"). Re-run if your work shifts dramatically. |
 | `prompts/people-interview-prompt.md` | `prompts/people-interview-prompt.md` | On demand ("build a personnel file for [name]"). Run once per person. |
+| `prompts/handoff-prompt.md` | `prompts/handoff-prompt.md` | On demand ("hand this off" / "write a hand-off brief"). Plan once, execute cheaply. |
+
+### Hand-off template (generated once at install, copied on demand)
+
+| Template | Becomes | Purpose |
+|----------|---------|---------|
+| `handoff-template.md` | `handoff-template.md` | The copy-paste five-field brief (Goal, Output, Sources, Done-when, Escalate-if). Tool-agnostic — the executor can be a cheaper model, a fresh session, a teammate, or an automation agent. Copied as-is, no placeholders. |
 
 ---
 

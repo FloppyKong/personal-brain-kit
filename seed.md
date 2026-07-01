@@ -284,7 +284,7 @@ These aren't installed by default. The kit notes them for users who want to exte
 
 **Per-project context files.** A `context.md` at each project root tracks current state, open items, and key contacts. The assistant reads it before diving into project work and updates it after. Prevents the "remind me what we were doing with this" problem.
 
-**Handoff files.** A `tasks/active/` folder of dated task handoffs lets you start a focused session with full context. Morning briefing creates them; EOD archives completed ones.
+**Hand-offs — plan once, execute cheaply.** A first-class capability, not just a file convention. You plan a task at your strongest model, then hand the execution to a cheaper one via a self-contained five-field brief: Goal, Output, Sources, Done-when, Escalate-if. The brief is tool-agnostic — the executor can be a cheaper model, a fresh session, or a teammate. The rule that makes it work is *route by judgment, not task size.* Lives in `prompts/handoff-prompt.md` + `handoff-template.md`. For teams on a platform with an automation agent, the optional `modules/otto-handoff/` add-on routes the same brief to that agent for zero-token execution — kept out of the core so the base pattern stays universal. (Dated briefs can be filed in `tasks/handoffs/` if you want a paper trail; a one-off doesn't need a file.)
 
 **Obsidian vault layer.** The markdown files work as plain text. If you ever want a graph view, dashboards, or cross-linking, Obsidian treats your folder as a vault. The kit ships with frontmatter conventions on context files (not on `BRAIN.md`) that make this work without retrofitting.
 

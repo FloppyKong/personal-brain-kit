@@ -6,6 +6,26 @@ The kit follows [Semantic Versioning](https://semver.org/) where major versions 
 
 ---
 
+## [1.1.0] — 2026-07-01
+
+Adds the third superpower — hand-offs — to the base kit, and an optional-modules layer.
+
+### Added
+- **Hand-off prompt** (`prompts/handoff-prompt.md`) — the tool-agnostic "plan once, execute cheaply" flow. Plan at your strongest model, hand execution to a cheaper one via a self-contained five-field brief (Goal, Output, Sources, Done-when, Escalate-if). Executor can be a cheaper model, a fresh session, or a teammate. Core rule: route by judgment, not task size.
+- **Hand-off template** (`handoff-template.md`) — the copy-paste five-field brief with the pre-hand-off gate (reversibility / self-containment / reach) and the routing table.
+- **Optional modules layer** (`modules/`) — opt-in add-ons that ship in the clone but are never written into an install. Includes `modules/README.md` documenting the base-vs-module architecture decision.
+- **Otto hand-off module** (`modules/otto-handoff/`) — routes the same five-field brief to a platform automation agent (Otto) for zero-token execution, with the platform-specific gotchas (file sharing, recipient IDs, reach limits). Sanitized for public use — fill in your own IDs.
+
+### Changed
+- Boot file (`CLAUDE.md`) now generates the hand-off prompt + template on install (Mode A steps 9–10); explicitly does **not** copy `modules/` into installs.
+- Ambient prompt gains a hand-off row in the "other modes you can invoke" table.
+- README and seed.md document hand-offs as a first-class capability and explain the optional-modules split.
+
+### Design decision
+- **Base kit stays tool-agnostic.** The generic model-to-model hand-off is core (works for everyone, no dependencies); the platform-specific Otto layer is an optional, self-contained, deletable module — packaged as a `modules/` folder in the same repo rather than a README section or a separate plugin, so the core has zero platform dependency while the clone stays a single install. Rationale in `modules/README.md`.
+
+---
+
 ## [1.0.0] — 2026-05-07
 
 Initial public release.
